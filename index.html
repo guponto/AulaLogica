@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalho de Lógica - Semáforos</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+        h1 {
+            text-align: center;
+            color: #000;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+        h2 {
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-top: 30px;
+            font-size: 1.4em;
+        }
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        .regra-box {
+            background-color: #f9f9f9;
+            border-left: 4px solid #333;
+            padding: 10px;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border: 1px solid #ddd;
+            overflow-x: auto;
+            border-radius: 4px;
+        }
+        code {
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Trabalho de Lógica Computacional</h1>
+    <p class="subtitle">Tema: Controle de Tráfego e Semáforos</p>
+
+    <h2>1. Descrição e Modelagem do Problema</h2>
+    <p>O cenário escolhido para este trabalho é o controle de um cruzamento simples entre duas ruas: uma Avenida Principal (que chamaremos de Via A) e uma Rua Secundária (Via B). O objetivo é usar a lógica para garantir que os carros não batam.</p>
+    
+    <p>As regras básicas de funcionamento são:</p>
+    <ul>
+        <li><strong>Exclusão Mútua:</strong> Se o sinal da Via A estiver aberto (verde ou amarelo), o sinal da Via B obrigatoriamente deve estar fechado (vermelho). O contrário também vale.</li>
+        <li><strong>Estado Único:</strong> Um mesmo semáforo nunca pode estar verde e vermelho ao mesmo tempo.</li>
+        <li><strong>Prioridade:</strong> A Via A costuma ficar verde por mais tempo, a menos que chegue carro na B.</li>
+    </ul>
+    
+    <p>Entidades identificadas:</p>
+    <ul>
+        <li>Semaforo A (pode estar Verde, Amarelo ou Vermelho)</li>
+        <li>Semaforo B (pode estar Verde, Amarelo ou Vermelho)</li>
+    </ul>
+
+    <h2>2. Lógica Proposicional</h2>
+    <p>Para formalizar as regras, criamos as seguintes proposições (abreviações):</p>
+    <ul>
+        <li><strong>A_Verde:</strong> O semáforo A está verde.</li>
+        <li><strong>A_Amarelo:</strong> O semáforo A está amarelo.</li>
+        <li><strong>B_Vermelho:</strong> O semáforo B está vermelho.</li>
+        <li><strong>A_Vermelho:</strong> O semáforo A está vermelho.</li>
+        <li><strong>B_Verde:</strong> O semáforo B está verde.</li>
+    </ul>
+
+    <p><strong>Fórmulas Bem Formadas (Regras do sistema):</strong></p>
+
+    <div class="regra-box">
+        Regra 1 (Segurança): (A_Verde ou A_Amarelo) implica B_Vermelho
+    </div>
+    <div class="regra-box">
+        Regra 2 (Segurança Inversa): (B_Verde ou B_Amarelo) implica A_Vermelho
+    </div>
+    <div class="regra-box">
+        Regra 3 (Coerência): A_Verde implica nao A_Vermelho
+    </div>
+
+    <p><strong>Análise Semântica:</strong><br>
+    Analisando a Regra 1. Se A_Verde for Verdadeiro e B_Vermelho for Falso, a regra seria violada (Falso), indicando uma falha grave de segurança (risco de colisão). Se A_Verde for Verdadeiro e B_Vermelho também for Verdadeiro, a regra resulta em Verdadeiro, indicando um estado seguro.</p>
+
+    <h2>3. Dedução Natural</h2>
+    <p>Aqui vamos provar logicamente que, se o sinal A está verde, o sinal B não pode estar verde.</p>
+    
+    <p><strong>Premissas utilizadas:</strong></p>
+    <ol>
+        <li>A_Verde (Assumimos que o sinal A abriu)</li>
+        <li>A_Verde implica B_Vermelho (Regra de segurança)</li>
+        <li>B_Vermelho implica nao B_Verde (Definição física do semáforo)</li>
+    </ol>
+
+    <p><strong>Passo a passo da prova:</strong></p>
+    <ul>
+        <li>Temos a premissa 1: <code>A_Verde</code>.</li>
+        <li>Usando a premissa 2 e a regra Modus Ponens, concluímos: <code>B_Vermelho</code>.</li>
+        <li>Agora temos B_Vermelho. Usando a premissa 3 e Modus Ponens novamente, concluímos: <code>nao B_Verde</code>.</li>
+    </ul>
+    <p><strong>Conclusão:</strong> O sinal B não está verde.</p>
+
+    <h2>4. Resolução Proposicional</h2>
+    <p>Vamos usar o método da refutação para provar que é impossível os dois sinais estarem verdes ao mesmo tempo. Para isso, vamos transformar as regras em cláusulas e tentar chegar a uma contradição.</p>
+
+    <p><strong>Regra:</strong> Se A é Verde, então B não é Verde.<br>
+    <strong>Forma Clausal:</strong> <code>{ nao A_Verde, nao B_Verde }</code></p>
+
+    <p><strong>Hipótese de erro (o que queremos refutar):</strong> Vamos supor que A está Verde e B está Verde ao mesmo tempo.</p>
+    <ul>
+        <li>Fato 1: <code>{ A_Verde }</code></li>
+        <li>Fato 2: <code>{ B_Verde }</code></li>
+    </ul>
+
+    <p><strong>Passos da resolução:</strong></p>
+    <ol>
+        <li>Resolvemos a cláusula da regra com o Fato 1. Cortamos "nao A_Verde" com "A_Verde".<br>
+        Sobra: <code>{ nao B_Verde }</code></li>
+        <li>Agora pegamos essa sobra <code>{ nao B_Verde }</code> e resolvemos com o Fato 2 <code>{ B_Verde }</code>.<br>
+        Cortamos um com o outro.<br>
+        Sobra: <code>{ }</code> (Conjunto vazio)</li>
+    </ol>
+    <p>Como chegamos ao conjunto vazio, encontramos uma contradição. Logo, provamos que a hipótese de os dois estarem verdes simultaneamente é logicamente impossível segundo as regras.</p>
+
+    <h2>5. Lógica de Predicados</h2>
+    <p>Agora vamos generalizar o problema para qualquer semáforo x ou y.</p>
+
+    <p><strong>Predicados:</strong></p>
+    <ul>
+        <li><code>Verde(x)</code>: x está verde.</li>
+        <li><code>Vermelho(x)</code>: x está vermelho.</li>
+        <li><code>Cruzamento(x, y)</code>: a via x cruza com a via y.</li>
+    </ul>
+
+    <p><strong>Regras em Primeira Ordem:</strong></p>
+    <div class="regra-box">
+        1. Lei dos Cruzamentos:<br>
+        Para todo x, Para todo y (Cruzamento(x, y) e Verde(x) implica Vermelho(y))
+    </div>
+    <div class="regra-box">
+        2. Lei da Exclusividade:<br>
+        Para todo x (Verde(x) implica nao Vermelho(x))
+    </div>
+
+    <h2>6. Semântica de Predicados</h2>
+    <p>Vamos criar um modelo simples para testar a validade.</p>
+    <ul>
+        <li><strong>Dominio:</strong> {Rua_1, Rua_2}</li>
+        <li><strong>Relacoes no modelo:</strong>
+            <ul>
+                <li>Cruzamento(Rua_1, Rua_2) é verdadeiro.</li>
+                <li>Verde(Rua_1) é verdadeiro.</li>
+                <li>Vermelho(Rua_2) é verdadeiro.</li>
+            </ul>
+        </li>
+    </ul>
+    <p><strong>Verificando a validade:</strong><br>
+    A sentença "Existe algum x tal que Verde(x) e Vermelho(x)?"<br>
+    No nosso modelo, Rua_1 é verde (e não vermelha). Rua_2 é vermelha (e não verde).<br>
+    Logo, a sentença é <strong>Falsa</strong>. O modelo é consistente e seguro.</p>
+
+    <h2>7. Substituição, Unificação e Resolução</h2>
+    <p><strong>Exemplo de Substituição:</strong><br>
+    Pegamos a fórmula: <code>Verde(x) implica Vermelho(y)</code>.<br>
+    Aplicamos a substituição: <code>{ x / Rua_Principal, y / Rua_Lateral }</code>.<br>
+    Resultado: <code>Verde(Rua_Principal) implica Vermelho(Rua_Lateral)</code>.</p>
+
+    <p><strong>Exemplo de Unificação:</strong><br>
+    O sistema recebe um comando: <code>Liberar(x)</code>.<br>
+    O banco de dados tem a regra: <code>Liberar(Semaforo_Norte)</code>.<br>
+    Para o comando funcionar, precisamos unificar x com Semaforo_Norte.<br>
+    Unificador: <code>{ x / Semaforo_Norte }</code>.</p>
+
+    <h2>8. Parte Computacional</h2>
+    <p>Abaixo, um código simples em Python que simula a verificação lógica que um controlador de tráfego faria antes de mudar as luzes. Ele não deixa o estado mudar se for perigoso.</p>
+
+<pre><code>def verificar_seguranca(sinal_A, sinal_B):
+    # Regra: Se um esta aberto (Verde/Amarelo), o outro deve ser Vermelho
+    
+    a_aberto = (sinal_A == "Verde") or (sinal_A == "Amarelo")
+    b_aberto = (sinal_B == "Verde") or (sinal_B == "Amarelo")
+
+    # Verificacao de conflito
+    # Se A esta aberto, B NAO pode estar aberto
+    if a_aberto and b_aberto:
+        return "PERIGO: Colisão detectada! Bloqueando mudança."
+    
+    return "Estado Seguro. Mudança permitida."
+
+# Testando
+print("Teste 1 (Verde e Vermelho):")
+print(verificar_seguranca("Verde", "Vermelho"))
+
+print("Teste 2 (Verde e Verde):")
+print(verificar_seguranca("Verde", "Verde"))
+</code></pre>
+
+    <h2>9. Conclusões e Aplicações</h2>
+    <p>Neste trabalho, modelamos um sistema de semáforos usando lógica formal. Concluímos que a aplicação das regras lógicas, como a exclusão mútua e a prova por resolução, é essencial para garantir a segurança em sistemas críticos.</p>
+    <p>Na vida real, essa lógica é aplicada dentro dos microcontroladores que ficam nas esquinas. Se a lógica falhar ou tiver contradições, acidentes reais acontecem. Portanto, a verificação formal que fizemos nos passos 3 e 4 é a base da engenharia de tráfego segura.</p>
+
+</body>
+</html>
